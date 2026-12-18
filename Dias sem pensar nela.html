@@ -1,0 +1,735 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Dias sem pensar nela</title>
+<meta name="claude:search" content="Contador de dias, horas, minutos e segundos sem pensar na sua ex, com frases de zoeira e um tom leve entre amigos. Tem respiração para os dias difíceis, desabafo, calendário, pergunta diária, compartilhamento com os amigos e backup dos dados.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --fg: #1f1d1a;
+    --muted: #6e6a62;
+    --line: #ddd8cc;
+    --card: #fbfaf6;
+    --accent: #2f5d50;
+    --on-accent: #fbfaf6;
+    --warn: #b4553a;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151614;
+      --fg: #ece9e2;
+      --muted: #9a968c;
+      --line: #33362f;
+      --card: #1d1f1b;
+      --accent: #8cc0ab;
+      --on-accent: #10211b;
+      --warn: #e0906f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151614;
+    --fg: #ece9e2;
+    --muted: #9a968c;
+    --line: #33362f;
+    --card: #1d1f1b;
+    --accent: #8cc0ab;
+    --on-accent: #10211b;
+    --warn: #e0906f;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem;
+  }
+  [hidden] { display: none !important; }
+
+  .wrap {
+    max-width: 30rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  #setup { margin-top: 20vh; }
+  h1, h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: .4rem; }
+  h2 { font-size: 1.2rem; }
+  .num {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(5.5rem, 34vw, 9rem);
+    line-height: .9;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    margin: .75rem 0 0;
+  }
+  .label { text-align: center; font-size: 1.1rem; margin: 0; }
+  .clock {
+    display: flex;
+    justify-content: center;
+    gap: 1.75rem;
+    margin-top: .75rem;
+  }
+  .clock span {
+    display: block;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .clock small { display: block; color: var(--muted); font-size: .8rem; text-align: center; }
+  .center { text-align: center; margin: 0; }
+  .small { font-size: .9rem; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .card p { margin: 0; }
+  label.small { display: block; }
+  input[type="datetime-local"], input[type="file"] {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  input[type="datetime-local"] {
+    padding: .7rem .8rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  input[type="checkbox"] { accent-color: var(--accent); }
+  textarea {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    padding: .7rem .8rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    resize: vertical;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    justify-content: center;
+  }
+  button, .btn-link {
+    font: inherit;
+    cursor: pointer;
+    padding: .65rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    text-decoration: none;
+    display: inline-block;
+  }
+  button.primary, .btn-link.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  button:focus-visible, .btn-link:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  details.card > summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  details.card > summary::-webkit-details-marker { display: none; }
+  .stack { display: flex; flex-direction: column; gap: 1rem; margin-top: .5rem; }
+  .cal {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cell {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--line);
+    opacity: .45;
+  }
+  .cell.ok { background: var(--accent); opacity: 1; }
+  .cell.rec { background: transparent; border: 2px solid var(--warn); opacity: 1; }
+  .cell.dot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--fg);
+  }
+  .cell.ok.dot::after { background: var(--on-accent); }
+  .key {
+    display: inline-block;
+    width: .8rem;
+    height: .8rem;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin: 0 .3rem 0 .8rem;
+  }
+  .key.ok { background: var(--accent); }
+  .key.rec { border: 2px solid var(--warn); box-sizing: border-box; }
+  .list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .75rem; }
+  .list li { border-top: 1px solid var(--line); padding-top: .75rem; }
+  .list time { display: block; font-size: .8rem; color: var(--muted); }
+  .list p { white-space: pre-wrap; margin: .2rem 0 .4rem; }
+  .steps { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+  .orb-wrap { display: flex; justify-content: center; padding: .5rem 0; }
+  #orb {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .85;
+    transform: scale(.6);
+    transition: transform 4s ease-in-out;
+  }
+  .meme-text {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .emoji-row { display: flex; justify-content: center; gap: .5rem; font-size: 1.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    #orb { transition: none !important; }
+  }
+</style>
+
+<main class="wrap">
+  <section id="setup" class="card" hidden>
+    <div>
+      <h1 id="setup-title">Bora lá, desde quando?</h1>
+      <p class="small">Pode ser a última vez que você lembrou dela ou o dia em que tudo acabou. Sem julgamento.</p>
+    </div>
+    <label class="small" for="start-input">Data e hora</label>
+    <input type="datetime-local" id="start-input">
+    <p id="setup-error" class="small" hidden>Escolhe uma data e hora pra começar.</p>
+    <div class="row">
+      <button class="primary" type="button" id="save-start">Bora</button>
+      <button type="button" id="cancel-setup" hidden>Cancelar</button>
+    </div>
+  </section>
+
+  <section id="counter" hidden>
+    <p class="num" id="days">0</p>
+    <p class="label" id="days-label">dias sem pensar nela</p>
+    <div class="clock" aria-label="Tempo além dos dias">
+      <div><span id="hh">00</span><small>horas</small></div>
+      <div><span id="mm">00</span><small>minutos</small></div>
+      <div><span id="ss">00</span><small>segundos</small></div>
+    </div>
+    <p class="small center" id="since" style="margin-top:1rem"></p>
+    <p class="center" id="msg" style="margin-top:.75rem"></p>
+    <p class="small center" id="best" style="margin-top:.5rem" hidden></p>
+
+    <div class="row" style="margin-top:1.5rem">
+      <button class="primary" type="button" id="help-btn">Preciso de ajuda</button>
+      <button type="button" id="edit">Mudar a data</button>
+      <button type="button" id="relapse">Tive uma recaída</button>
+    </div>
+
+    <section id="confirm" class="card" hidden style="margin-top:1.25rem">
+      <p>Recaída acontece com todo mundo e não apaga o que você já conquistou. Se confirmar, a contagem recomeça agora e o seu recorde fica guardado.</p>
+      <div class="row">
+        <button class="primary" type="button" id="confirm-yes">Recomeçar agora</button>
+        <button type="button" id="confirm-no">Cancelar</button>
+      </div>
+    </section>
+
+    <section id="help" class="card" hidden style="margin-top:1.25rem">
+      <h2>Respira, mano. Não precisa resolver isso agora.</h2>
+      <div class="orb-wrap"><div id="orb" aria-hidden="true"></div></div>
+      <p class="center" id="breath-text">Quando quiser, começa.</p>
+      <div class="row">
+        <button type="button" id="breath-btn">Começar respiração</button>
+      </div>
+      <ol class="steps">
+        <li>Não manda mensagem pra ela agora. Se a vontade tá forte, deixa o celular em outro cômodo por uns minutos.</li>
+        <li>Chama alguém de confiança e fala qualquer coisa, mesmo que seja só pra reclamar.</li>
+        <li>Escreve o que tá sentindo no desabafo. Não precisa ficar bonito.</li>
+        <li>Se a vontade de voltar ficar pesada demais, falar com um psicólogo ajuda pra caramba.</li>
+      </ol>
+      <div class="row">
+        <button type="button" id="help-write">Desabafar</button>
+        <button type="button" id="help-share">Chamar um amigo</button>
+        <button type="button" id="help-close">Fechar</button>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card" id="meme">
+        <h2>Zoeira do momento</h2>
+        <p class="meme-text" id="meme-text"></p>
+        <div class="emoji-row" aria-hidden="true">
+          <span>🫠</span><span>💀</span><span>🧠</span><span>🤡</span><span>🫡</span>
+        </div>
+        <div class="row">
+          <button type="button" id="meme-next">Outra</button>
+        </div>
+      </section>
+
+      <section class="card" id="diary">
+        <h2>Hoje</h2>
+        <div id="diary-q">
+          <p>E aí, pensou nela hoje?</p>
+          <div class="row" style="margin-top:.75rem">
+            <button type="button" id="diary-yes">Pensei, sim</button>
+            <button type="button" id="diary-no">Nem lembrei</button>
+          </div>
+        </div>
+        <div id="diary-done" hidden>
+          <p id="diary-msg"></p>
+          <div class="row" style="margin-top:.75rem">
+            <button type="button" id="diary-reset">Mudar resposta</button>
+          </div>
+        </div>
+      </section>
+
+      <details class="card" id="thoughts-details">
+        <summary>Desabafo</summary>
+        <label class="small" for="thought">Solta o que tá na cabeça.</label>
+        <textarea id="thought" rows="3"></textarea>
+        <div class="row">
+          <button class="primary" type="button" id="thought-save">Salvar</button>
+        </div>
+        <ul class="list" id="thought-list"></ul>
+        <p class="small" id="thought-empty">Nada salvo ainda.</p>
+      </details>
+
+      <details class="card" id="cal-details">
+        <summary>Os últimos 35 dias</summary>
+        <div class="cal" id="cal"></div>
+        <p class="small center">
+          <span class="key ok"></span>sem pensar nela
+          <span class="key rec"></span>recaída
+        </p>
+      </details>
+
+      <details class="card" id="share-details">
+        <summary>Mandar pros amigos</summary>
+        <label class="small"><input type="checkbox" id="share-days" checked> Incluir o número de dias</label>
+        <textarea id="share-text" rows="4"></textarea>
+        <div class="row">
+          <button class="primary" type="button" id="share-copy">Copiar texto</button>
+          <a class="btn-link" id="share-wa" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+        </div>
+        <p class="small center" id="copy-msg" hidden></p>
+      </details>
+
+      <details class="card" id="backup-details">
+        <summary>Backup dos dados</summary>
+        <p class="small">Os dados ficam só neste navegador. Gera uma cópia pra guardar ou levar pra outro aparelho.</p>
+        <div class="row">
+          <button type="button" id="export-btn">Gerar cópia</button>
+          <button type="button" id="export-copy" hidden>Copiar</button>
+        </div>
+        <textarea id="export-area" rows="4" readonly hidden></textarea>
+        <label class="small" for="import-file">Ou escolhe um arquivo de cópia</label>
+        <input type="file" id="import-file" accept=".json,application/json">
+        <label class="small" for="import-area">Ou cola a cópia aqui</label>
+        <textarea id="import-area" rows="3"></textarea>
+        <p class="small">Trazer os dados substitui o que está salvo agora.</p>
+        <div class="row">
+          <button type="button" id="import-btn">Trazer estes dados</button>
+        </div>
+        <p class="small center" id="import-msg" hidden></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script>
+  const KEY = 'sem-pensar:v1';
+  const $ = id => document.getElementById(id);
+
+  let shareEdited = false;
+  let lastMeme = -1;
+
+  const MEMES = [
+    'Eu: já superei. Também eu: abrindo o perfil dela pela terceira vez hoje.',
+    'Meu cérebro quando toca aquela música: "lembra dela?". Eu: "não, nem um pouco". 🙃',
+    'Plano de hoje: não pensar nela. Plano do cérebro: relembrar aquela vez no mercado.',
+    'Achei que tinha curado. Descobri que estava só de férias.',
+    'Bloquear no WhatsApp é o novo "mudar de cidade".',
+    'Sobrevivi a dois casamentos, um aniversário e uma série inteira sozinho. Pode me chamar de sobrevivente.',
+    'POV: você lembra que ela existe, respira fundo e segue a vida como um adulto funcional.',
+    'Respira. Você já passou por coisa pior: fila do banco numa segunda de manhã.',
+    'Ex: "você mudou". Eu: "é, agora durmo 8 horas e não mando mensagem de madrugada".',
+    'Modo deus da superação ativado. Pausa pro café e volta, campeão.',
+    'Sua ex não está pensando em você agora. Pelo menos use isso como motivação pra beber água.',
+    'Quem vê de fora acha que você tá bem. Você sabe que tá no nível "funciona no automático".'
+  ];
+  function nextMeme() {
+    let i;
+    do { i = Math.floor(Math.random() * MEMES.length); } while (MEMES.length > 1 && i === lastMeme);
+    lastMeme = i;
+    $('meme-text').textContent = MEMES[i];
+  }
+
+  function load() {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY));
+      if (!v || typeof v.start !== 'string') return null;
+      if (v.start.length === 10) v.start += 'T00:00';
+      v.best = typeof v.best === 'number' ? (v.best < 100000 ? v.best * 86400000 : v.best) : 0;
+      v.recaidas = Array.isArray(v.recaidas) ? v.recaidas : [];
+      v.pensamentos = Array.isArray(v.pensamentos) ? v.pensamentos : [];
+      v.diario = v.diario && typeof v.diario === 'object' ? v.diario : {};
+      return v;
+    } catch (e) { return null; }
+  }
+  function store(v) {
+    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dayKey(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+  function stampKey(d) { return `${dayKey(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+  function parseStart(s) {
+    const [date, time = '00:00'] = s.split('T');
+    const [y, m, d] = date.split('-').map(Number);
+    const [h, mi] = time.split(':').map(Number);
+    return new Date(y, m - 1, d, h, mi);
+  }
+  function elapsedMs(s) { return Math.max(0, Date.now() - parseStart(s).getTime()); }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  function span(ms) {
+    const d = Math.floor(ms / 86400000);
+    if (d > 0) return `${d} ${plural(d, 'dia', 'dias')}`;
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60;
+    return h > 0 ? `${h} h ${m} min` : `${m} min`;
+  }
+  function flash(id, msg) {
+    const el = $(id);
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.hidden = true; }, 2800);
+  }
+
+  const MSGS = [
+    [0, 'Dia 1. Recomeçar também é jogo.'],
+    [1, 'Os primeiros dias são os mais chatos. Você tá aguentando.'],
+    [7, 'Uma semana! Isso já é história.'],
+    [30, 'Um mês inteiro. Tá voando, hein.'],
+    [100, 'Cem dias. Lenda.'],
+    [365, 'Um ano. Você é brabo demais.']
+  ];
+  function msgFor(d) {
+    let m = MSGS[0][1];
+    for (const [t, s] of MSGS) if (d >= t) m = s;
+    return m;
+  }
+
+  function showSetup(editing) {
+    const st = load();
+    $('counter').hidden = true;
+    $('setup').hidden = false;
+    $('setup-title').textContent = editing ? 'Mudar a data' : 'Bora lá, desde quando?';
+    $('save-start').textContent = editing ? 'Salvar' : 'Bora';
+    $('cancel-setup').hidden = !editing;
+    const inp = $('start-input');
+    inp.max = stampKey(new Date());
+    inp.value = st ? st.start : stampKey(new Date());
+    $('setup-error').hidden = true;
+  }
+
+  function tick() {
+    const st = load();
+    if (!st) return;
+    const ms = elapsedMs(st.start);
+    const d = Math.floor(ms / 86400000);
+    $('days').textContent = d;
+    $('days-label').textContent = plural(d, 'dia sem pensar nela', 'dias sem pensar nela');
+    $('hh').textContent = pad(Math.floor(ms / 3600000) % 24);
+    $('mm').textContent = pad(Math.floor(ms / 60000) % 60);
+    $('ss').textContent = pad(Math.floor(ms / 1000) % 60);
+    $('msg').textContent = msgFor(d);
+    const best = Math.max(st.best, ms);
+    $('best').hidden = best === 0;
+    $('best').textContent = `Seu recorde: ${span(best)}`;
+  }
+
+  function renderCalendar(st) {
+    const grid = $('cal');
+    grid.innerHTML = '';
+    const now = new Date();
+    const startKey = st.start.slice(0, 10);
+    for (let i = 34; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      const k = dayKey(d);
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      let label;
+      if (st.recaidas.includes(k)) { cell.classList.add('rec'); label = 'recaída'; }
+      else if (k >= startKey) { cell.classList.add('ok'); label = 'sem pensar nela'; }
+      else { label = 'sem registro'; }
+      if (st.diario[k] === 'sim') { cell.classList.add('dot'); label += ', pensou nela'; }
+      const txt = `${d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}: ${label}`;
+      cell.title = txt;
+      cell.setAttribute('aria-label', txt);
+      grid.appendChild(cell);
+    }
+  }
+
+  function renderDiary(st) {
+    const k = dayKey(new Date());
+    const ans = st.diario[k];
+    $('diary-q').hidden = !!ans;
+    $('diary-done').hidden = !ans;
+    if (ans === 'sim') {
+      $('diary-msg').textContent = 'Anotado. Pensar nela não apaga o seu progresso. Se quiser, solta no desabafo o que passou pela cabeça.';
+    } else if (ans === 'nao') {
+      $('diary-msg').textContent = 'Anotado, boa! Um dia de cada vez.';
+    }
+  }
+
+  function renderThoughts(st) {
+    const list = $('thought-list');
+    list.innerHTML = '';
+    const items = [...st.pensamentos].sort((a, b) => b.t - a.t);
+    $('thought-empty').hidden = items.length > 0;
+    for (const item of items) {
+      const li = document.createElement('li');
+      const time = document.createElement('time');
+      const when = new Date(item.t);
+      time.textContent = `${when.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' })}, ${pad(when.getHours())}:${pad(when.getMinutes())}`;
+      const p = document.createElement('p');
+      p.textContent = item.texto;
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = 'Apagar';
+      del.addEventListener('click', () => {
+        if (del.dataset.armed !== '1') {
+          del.dataset.armed = '1';
+          del.textContent = 'Confirmar apagar';
+          return;
+        }
+        const cur = load();
+        if (!cur) return;
+        cur.pensamentos = cur.pensamentos.filter(x => x.t !== item.t);
+        store(cur);
+        render();
+      });
+      li.append(time, p, del);
+      list.appendChild(li);
+    }
+  }
+
+  function shareMessage(st) {
+    const days = Math.floor(elapsedMs(st.start) / 86400000);
+    const tail = 'Se eu te procurar com vontade de falar com ela, me segura aí.';
+    if ($('share-days').checked) {
+      return `Tô há ${days} ${plural(days, 'dia', 'dias')} sem pensar na minha ex. Um dia de cada vez. ${tail}`;
+    }
+    return `Tô seguindo em frente, um dia de cada vez. ${tail}`;
+  }
+  function updateShare(force) {
+    const st = load();
+    if (!st) return;
+    if (force || !shareEdited) {
+      $('share-text').value = shareMessage(st);
+      shareEdited = false;
+    }
+    $('share-wa').href = `https://wa.me/?text=${encodeURIComponent($('share-text').value)}`;
+  }
+
+  function render() {
+    const st = load();
+    if (!st) { showSetup(false); return; }
+    $('setup').hidden = true;
+    $('counter').hidden = false;
+    $('confirm').hidden = true;
+    const start = parseStart(st.start);
+    $('since').textContent = `Desde ${start.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}, às ${pad(start.getHours())}:${pad(start.getMinutes())}`;
+    tick();
+    renderCalendar(st);
+    renderDiary(st);
+    renderThoughts(st);
+    updateShare(false);
+  }
+
+  let breathTimer = null, phaseIdx = 0;
+  const PHASES = [['Inspira devagar', 1, 4000], ['Segura', 1, 2000], ['Solta devagar', 0.6, 6000]];
+  function breathStep() {
+    const [label, scale, dur] = PHASES[phaseIdx];
+    $('breath-text').textContent = label;
+    $('orb').style.transitionDuration = dur + 'ms';
+    $('orb').style.transform = `scale(${scale})`;
+    phaseIdx = (phaseIdx + 1) % PHASES.length;
+    breathTimer = setTimeout(breathStep, dur);
+  }
+  function startBreath() {
+    if (breathTimer) return;
+    $('breath-btn').textContent = 'Parar';
+    breathStep();
+  }
+  function stopBreath() {
+    clearTimeout(breathTimer);
+    breathTimer = null;
+    phaseIdx = 0;
+    $('breath-btn').textContent = 'Começar respiração';
+    $('breath-text').textContent = 'Quando quiser, começa.';
+    $('orb').style.transitionDuration = '400ms';
+    $('orb').style.transform = 'scale(.6)';
+  }
+
+  $('save-start').onclick = () => {
+    const v = $('start-input').value;
+    if (!v) { $('setup-error').hidden = false; return; }
+    const st = load() || { start: v, best: 0, recaidas: [], pensamentos: [], diario: {} };
+    st.start = v;
+    store(st);
+    render();
+  };
+  $('cancel-setup').onclick = () => render();
+  $('edit').onclick = () => showSetup(true);
+
+  $('relapse').onclick = () => {
+    $('confirm').hidden = false;
+    $('confirm').scrollIntoView({ block: 'nearest' });
+  };
+  $('confirm-no').onclick = () => { $('confirm').hidden = true; };
+  $('confirm-yes').onclick = () => {
+    const st = load();
+    if (!st) return;
+    const now = new Date();
+    st.best = Math.max(st.best, elapsedMs(st.start));
+    const k = dayKey(now);
+    if (!st.recaidas.includes(k)) st.recaidas.push(k);
+    st.start = stampKey(now);
+    store(st);
+    render();
+  };
+
+  $('help-btn').onclick = () => {
+    $('help').hidden = false;
+    $('help').scrollIntoView({ block: 'start' });
+  };
+  $('help-close').onclick = () => {
+    $('help').hidden = true;
+    stopBreath();
+  };
+  $('help-write').onclick = () => {
+    $('thoughts-details').open = true;
+    $('thought').focus();
+    $('thoughts-details').scrollIntoView({ block: 'start' });
+  };
+  $('help-share').onclick = () => {
+    $('share-details').open = true;
+    $('share-details').scrollIntoView({ block: 'start' });
+  };
+  $('breath-btn').onclick = () => { breathTimer ? stopBreath() : startBreath(); };
+
+  $('meme-next').onclick = nextMeme;
+
+  $('diary-yes').onclick = () => {
+    const st = load(); if (!st) return;
+    st.diario[dayKey(new Date())] = 'sim';
+    store(st); render();
+  };
+  $('diary-no').onclick = () => {
+    const st = load(); if (!st) return;
+    st.diario[dayKey(new Date())] = 'nao';
+    store(st); render();
+  };
+  $('diary-reset').onclick = () => {
+    const st = load(); if (!st) return;
+    delete st.diario[dayKey(new Date())];
+    store(st); render();
+  };
+
+  $('thought-save').onclick = () => {
+    const txt = $('thought').value.trim();
+    if (!txt) return;
+    const st = load(); if (!st) return;
+    st.pensamentos.push({ t: Date.now(), texto: txt });
+    store(st);
+    $('thought').value = '';
+    render();
+  };
+
+  $('share-days').onchange = () => updateShare(true);
+  $('share-text').oninput = () => { shareEdited = true; updateShare(false); };
+  $('share-copy').onclick = () => {
+    const txt = $('share-text').value;
+    const fallback = () => {
+      $('share-text').select();
+      flash('copy-msg', 'Seleciona o texto e copia.');
+    };
+    try {
+      navigator.clipboard.writeText(txt).then(() => flash('copy-msg', 'Texto copiado.'), fallback);
+    } catch (e) { fallback(); }
+  };
+
+  $('export-btn').onclick = () => {
+    const st = load();
+    if (!st) return;
+    $('export-area').value = JSON.stringify(st, null, 2);
+    $('export-area').hidden = false;
+    $('export-copy').hidden = false;
+  };
+  $('export-copy').onclick = () => {
+    const area = $('export-area');
+    const fallback = () => { area.select(); flash('import-msg', 'Seleciona a cópia e copia.'); };
+    try {
+      navigator.clipboard.writeText(area.value).then(() => flash('import-msg', 'Cópia copiada.'), fallback);
+    } catch (e) { fallback(); }
+  };
+  $('import-file').onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => { $('import-area').value = String(reader.result || ''); };
+    reader.readAsText(f);
+  };
+  $('import-btn').onclick = () => {
+    let obj = null;
+    try { obj = JSON.parse($('import-area').value); } catch (e) { obj = null; }
+    if (!obj || typeof obj.start !== 'string') {
+      flash('import-msg', 'Esse texto não parece ser uma cópia deste contador.');
+      return;
+    }
+    store(obj);
+    $('import-area').value = '';
+    render();
+    flash('import-msg', 'Dados trazidos.');
+  };
+
+  nextMeme();
+  render();
+  setInterval(tick, 1000);
+</script>
+
+</body></html>
